@@ -5,15 +5,17 @@ import { todosTable } from "#/db/schema";
 import type { CreateTodoInput, Todo } from "./types";
 
 // READ: Ambil semua todos (diurutkan dari terbaru)
-export const getTodosFn = createServerFn({ method: "GET" }).handler(
-	async (): Promise<Todo[]> => {
-		const todos = await db
-			.select()
-			.from(todosTable)
-			.orderBy(desc(todosTable.id));
-		return todos;
-	},
-);
+export const getTodosFn = createServerFn({ method: "GET" }).handler(async () => {
+	try {
+		return await db.select().from(todosTable).orderBy(desc(todosTable.id));
+	} catch (err) {
+		const cause =
+			err instanceof Error && err.cause instanceof Error
+				? err.cause.message
+				: String(err instanceof Error ? err.cause ?? err.message : err);
+		throw new Error(`DB CAUSE: ${cause}`);
+	}
+});
 
 // READ: Ambil satu todo berdasarkan ID
 export const getTodoByIdFn = createServerFn({ method: "GET" })
