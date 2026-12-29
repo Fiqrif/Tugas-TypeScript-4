@@ -9,17 +9,6 @@ export const Route = createFileRoute("/_app/")({
 	loader: async () => {
 		return await getTodosFn();
 	},
-	errorComponent: ({ error }) => {
-		const message = error instanceof Error ? error.message : String(error);
-		const stack = error instanceof Error ? error.stack : undefined;
-
-		return (
-			<pre style={{ padding: 24, color: "red", whiteSpace: "pre-wrap" }}>
-				{message}
-				{stack ? `\n\n${stack}` : ""}
-			</pre>
-		);
-	},
 	component: DashboardPage,
 });
 
